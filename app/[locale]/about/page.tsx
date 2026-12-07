@@ -17,7 +17,7 @@ export const revalidate = 31536000; // yearly; must be a literal for Next.js
 type P = { params: Promise<{ locale: Locale }> };
 export async function generateMetadata({ params }: P): Promise<Metadata> { return pageMeta("about", "/about", (await params).locale); }
 const reg = site.registration.number !== CONFIRM && site.registration.council !== CONFIRM ? `${site.registration.number} · ${site.registration.council}` : "";
-const timeline = [["1988", "MS Orthopaedics", "MBBS and MS in Orthopaedics from V.S. Hospital, Ahmedabad."], ["1988 to 1992", "Training under Late Dr. K.M. Shah", "Four years of hands-on training and work in orthopaedics."], ["1992", "The hospital opens", "Dr. Shah founds Jash Fracture & Orthopaedic Hospital in Ahmedabad."], ["Today", "Practising in Ahmedabad", "Fractures, joints, spine and sports injuries, and children's bone care."]];
+const timeline = [["1983", "MBBS", "Dr. Shah completed his MBBS in 1983."], ["1988", "M.S. in Orthopaedics", "He completed his M.S. in Orthopaedics in 1988."], ["1988 to 1992", "K.M. Shah Hospital", "He joined K.M. Shah Hospital and worked there until 1992."], ["1992", "Jash Hospital established", "He established Jash Fracture & Orthopaedic Hospital and started consulting as an orthopaedic surgeon."]];
 const steps = [["Listening first", "Your history and the difficulties you face every day come before any test."], ["Examination, and tests only when needed", "X-rays or scans are advised when they will help decide the treatment."], ["Plain-language explanation", "You and your family understand the problem and the choices."], ["Options, not pressure", "Non-surgical and surgical choices are discussed where they apply."], ["A plan for recovery", "Clear advice on rest, exercise, physiotherapy and follow-up."]];
 export default async function About({ params }: P) {
   const { locale } = await params, d = t(locale);
@@ -25,12 +25,12 @@ export default async function About({ params }: P) {
   return (
     <main id="main" lang={locale === "gu" ? "en" : locale}>
       <Breadcrumb items={[["Home", href(locale, "/")], [d.nav.about, href(locale, "/about")]]} />
-      <Sec><div className="two"><div><p className="eb">About</p><h1 className="d">Dr. Piyush Shah</h1><p className="lead">MBBS, MS (Orthopaedics). In clinical practice since 1988; founder of Jash Fracture &amp; Orthopaedic Hospital, Ahmedabad.</p><Cta d={d} urgent={false} />{reg && <p className="lead" style={{ marginTop: 12 }}>Medical registration: {reg}</p>}</div>
+      <Sec><div className="two"><div><p className="eb">About</p><h1 className="d">Dr. Piyush Shah</h1><p className="lead">MBBS (1983), M.S. (Orthopaedics, 1988). Founded Jash Fracture &amp; Orthopaedic Hospital in 1992 and started consulting as an orthopaedic surgeon.</p><Cta d={d} urgent={false} />{reg && <p className="lead" style={{ marginTop: 12 }}>Medical registration: {reg}</p>}</div>
         <div className="pw" style={{ aspectRatio: "4/5", borderRadius: 24 }}><Image src="/Doctor.png" alt="Dr. Piyush Shah, orthopaedic surgeon, in his consultation room" width={1086} height={1448} sizes="(min-width:768px) 40vw, 90vw" style={{ objectPosition: "50% 30%" }} /></div></div></Sec>
       <Sec><div className="two" style={{ alignItems: "start" }}><h2 className="d">The story so far</h2><div style={{ fontSize: 19, color: "var(--ink2)", display: "grid", gap: 18 }}>
-        <p>Dr. Piyush Shah is an orthopaedic surgeon in Ahmedabad. He completed his MBBS and then his MS in Orthopaedics at V.S. Hospital, finishing in 1988.</p>
-        <p>He spent the next four years, from 1988 to 1992, training and working under Late Dr. K.M. Shah.</p>
-        <p>In 1992 he founded Jash Fracture &amp; Orthopaedic Hospital on Satellite Road, Ahmedabad, where he continues to see patients with bone, joint and spine problems.</p>
+        <p>Dr. Piyush Shah completed his MBBS in 1983, followed by his M.S. in Orthopaedics in 1988.</p>
+        <p>After completing his M.S., he joined K.M. Shah Hospital and worked there until 1992.</p>
+        <p>In 1992, he established Jash Fracture &amp; Orthopaedic Hospital on Satellite Road, Ahmedabad, and started consulting as an orthopaedic surgeon. He continues to see patients with bone, joint and spine problems.</p>
         <p>Patients come to him for fractures and injuries, joint pain, back and spine problems, sports injuries and children's bone conditions. If you are not sure whether your problem needs an orthopaedic doctor, a first consultation is a good place to start.</p></div></div></Sec>
       <Sec><h2 className="d">Education and training</h2>{timeline.map(([y, h, p]) => <div className="stp" key={y}><div className="d" style={{ fontSize: "clamp(2.4rem,8vw,5.5rem)" }}><span className="mark">{y}</span></div><div><h3 className="d">{h}</h3><p style={{ color: "var(--ink2)", marginTop: 8 }}>{p}</p></div></div>)}</Sec>
       {shown.length > 0 && <Sec><h2 className="d">Training and conferences</h2><p className="lead">Certificates from orthopaedic programmes Dr. Shah has attended. They show continuing education, not rankings.</p><CertGallery items={shown} /></Sec>}

@@ -5,7 +5,7 @@ export const hospital = () => ({
   "@type": ["Hospital", "LocalBusiness"], "@id": id("hospital"), name: site.name, url: baseUrl,
   telephone: site.phone, email: site.email, hasMap: site.mapsUrl, foundingDate: String(site.FOUNDED), medicalSpecialty: "Orthopedic",
   founder: { "@id": id("drshah") },
-  openingHoursSpecification: site.opdSchedule.slots.map((s) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: site.opdSchedule.days, opens: s.opens, closes: s.closes })),
+  openingHoursSpecification: site.opdSchedule.slots.map((s) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: s.days, opens: s.opens, closes: s.closes })),
   areaServed: { "@type": "City", name: site.city },
   sameAs: [site.gbpUrl, site.mapsUrl, ...site.socials],
   address: { "@type": "PostalAddress", streetAddress: site.address.street, addressLocality: site.city, addressRegion: site.region, postalCode: site.address.postalCode, addressCountry: site.country },

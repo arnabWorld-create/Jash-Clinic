@@ -8,7 +8,7 @@ export default function MobileBar({ locale, d }: { locale: Locale; d: { cta: { c
     <nav className="bn" id="bn" aria-label="Quick contact">
       <a href={telHref}>{d.cta.callShort}</a>
       <a href={waHref()} target="_blank" rel="noopener">WhatsApp</a>
-      <a className="e" href={site.emergency24x7 ? `tel:${site.emergency}` : telHref}>{d.cta.urgentShort}</a>
+      <a className="e" href={`tel:${site.emergency}`}>{d.cta.urgentShort}</a>
       <Link className="k" href={href(locale, "/contact")}>{d.cta.bookShort}</Link>
     </nav>
   );

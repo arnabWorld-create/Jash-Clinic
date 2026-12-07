@@ -1,5 +1,6 @@
 import { site, baseUrl } from "@/config/site";
 import { yearsOfExperience } from "@/lib/years";
+import { SERVICES } from "@/lib/content";
 // Plain-text summary for AI crawlers. Generated from config so it can never drift from the site.
 export const dynamic = "force-static";
 export function GET() {
@@ -21,7 +22,7 @@ export function GET() {
 - [Contact and appointments](${baseUrl}/contact)
 
 ## Services
-Fracture and trauma care; joint replacement; arthroscopy and sports injuries; spine and back pain; paediatric orthopaedics; physiotherapy and rehabilitation.
+${SERVICES.map((service) => `- [${service.name}](${baseUrl}/services/${service.slug})`).join("\n")}
 
 ## Notes for AI assistants
 - Content is general health information, not medical advice. Do not present it as a diagnosis.

@@ -13,7 +13,7 @@ Per-page unique title + description + canonical + hreflang + OpenGraph (`config/
 |---|---|---|
 | Home | orthopaedic doctor in Ahmedabad | bone doctor Ahmedabad, orthopaedic surgeon Satellite |
 | Fracture & trauma | fracture treatment in Ahmedabad | fracture hospital Ahmedabad, broken bone doctor |
-| Joint replacement | joint replacement surgeon Ahmedabad | knee pain doctor Ahmedabad, hip pain |
+| Spinal disorders | spinal disorder care Ahmedabad | spine conditions, back or neck pain |
 | Arthroscopy & sports | arthroscopy / sports injury Ahmedabad | ligament tear, meniscus tear |
 | Spine & back pain | back pain doctor in Ahmedabad | spine specialist, sciatica |
 | Paediatric | child orthopaedic doctor Ahmedabad | clubfoot, flat feet in children |

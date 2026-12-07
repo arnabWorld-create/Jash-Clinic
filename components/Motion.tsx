@@ -45,14 +45,19 @@ export default function Motion() {
       });
       mm.add("(min-width: 768px)", () => {
         gsap.utils.toArray<HTMLElement>(".hero-portrait").forEach((im) => gsap.fromTo(im, { yPercent: -5, scale: 1.22 }, { yPercent: 5, scale: 1.22, ease: "none", scrollTrigger: { trigger: im.parentElement!, scrub: true } }));
-        const j = document.querySelector("[data-j]");
+        const j = document.querySelector<HTMLElement>("[data-j]");
         if (!j) return;
-        const s = gsap.utils.toArray<HTMLElement>("[data-st]");
+        const slides = gsap.utils.toArray<HTMLElement>("[data-st]");
         document.documentElement.classList.add("pin");
-        gsap.set(s.slice(1), { autoAlpha: 0, yPercent: 10 });
-        const tl = gsap.timeline({ scrollTrigger: { trigger: j, start: "top top", end: "+=240%", pin: true, scrub: 0.6 } });
-        tl.to("[data-bar]", { scaleX: 1, duration: s.length * 1.2, ease: "none" }, 0);
-        s.forEach((x, i) => { if (i) tl.to(s[i - 1], { autoAlpha: 0, yPercent: -10 }, i * 1.2 - 0.3).to(x, { autoAlpha: 1, yPercent: 0 }, i * 1.2 - 0.3); });
+        gsap.set(slides.slice(1), { autoAlpha: 0, yPercent: 10 });
+        const tl = gsap.timeline({ scrollTrigger: { trigger: j, start: "top top", end: `+=${(slides.length - 1) * 100}%`, pin: true, scrub: 0.6 } });
+        tl.to("[data-bar]", { scaleX: 1, duration: slides.length - 1, ease: "none" }, 0);
+        slides.forEach((slide, i) => {
+          if (!i) return;
+          const at = i - 1;
+          tl.to(slides[i - 1], { autoAlpha: 0, yPercent: -8, duration: 0.3, ease: "none" }, at)
+            .to(slide, { autoAlpha: 1, yPercent: 0, duration: 0.3, ease: "none" }, at + 0.3);
+        });
         return () => document.documentElement.classList.remove("pin");
       });
       window.scrollTo(0, 0);

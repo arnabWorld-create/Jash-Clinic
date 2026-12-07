@@ -34,7 +34,7 @@ export default async function Home({ params }: P) {
           <div className="pw" style={{ aspectRatio: "4/5", borderRadius: "999px 999px 0 0" }}>
             <Image className="hero-portrait" src="/Doctor.png" alt="Dr. Piyush Shah, orthopaedic surgeon, in his consultation room" width={1086} height={1448} priority sizes="(min-width:768px) 40vw, 90vw" style={{ objectPosition: "50% 40%" }} />
           </div>
-          <div className="badge d"><small style={{ fontFamily: "var(--f-text)" }}>{h.practising}</small><b>1988</b></div>
+          <div className="badge d"><small style={{ fontFamily: "var(--f-text)" }}>{h.practising}</small><b>1992</b></div>
         </div>
       </section>
       <Sec>
@@ -45,7 +45,7 @@ export default async function Home({ params }: P) {
       <section className="j" data-j>
         <div className="jbar"><i data-bar /></div>
         {h.journey.map((s) => (
-          <article key={s.y} className="jst pad" data-st><div className="jy d">{s.y}</div><div><h3 className="d">{s.h}</h3><p>{s.p}</p></div></article>
+          <article key={s.y} className="jst pad" data-st><div className={`jy d${s.y.length > 4 ? " range" : ""}`}>{s.y}</div><div><h3 className="d">{s.h}</h3><p>{s.p}</p></div></article>
         ))}
       </section>
       <Sec><h2 className="d">{h.treat}</h2><ServiceList locale={locale} names={d.services} /></Sec>

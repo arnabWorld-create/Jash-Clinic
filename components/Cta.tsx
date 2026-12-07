@@ -2,7 +2,7 @@ import { site } from "@/config/site";
 import { telHref, waHref } from "@/lib/links";
 type D = { cta: { whatsapp: string; call: string; urgent: string; severe: string; book: string } };
 export function Urgent({ d, cls = "b6" }: { d: D; cls?: string }) {
-  return <a className={`btn ${cls}`} href={site.emergency24x7 ? `tel:${site.emergency}` : telHref}>{d.cta.urgent}</a>;
+  return <a className={`btn ${cls}`} href={`tel:${site.emergency}`}>{d.cta.urgent} {site.emergencyDisplay}</a>;
 }
 export default function Cta({ d, urgent = true }: { d: D; urgent?: boolean }) {
   return (

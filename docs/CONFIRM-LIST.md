@@ -17,7 +17,7 @@ Every item is a `"[CONFIRM]"` in `config/site.ts` or in copy. `npm run prelaunch
 - OPD timings supplied: morning 10:30 AM to 1:30 PM, evening 6:00 PM to 8:00 PM. Still needed: which days OPD runs (a clinic notice mentions Saturday evening closed; Sunday?), which makes structured `openingHours` schema possible. Also: Google Business Profile URL, domain name, and a 24x7 emergency number only if one exists
 - OPD timings; Google Maps URL + embed; Google Business Profile URL (footer "Find us on Google Maps" only)
 - Domain name; social profiles (if any)
-- Whether a 24x7 emergency service exists. `emergency24x7` stays `false` (safer wording) until confirmed, then add the emergency number
+- Whether a 24x7 emergency service exists. `emergency24x7` stays `false` until confirmed; the emergency contact number is not a claim of 24x7 availability
 
 ## Registration
 - Medical registration number and council name (footer, About, Why Choose Us, Physician schema `identifier`)
@@ -32,7 +32,7 @@ Every item is a `"[CONFIRM]"` in `config/site.ts` or in copy. `npm run prelaunch
 - Internal only: a notice in the clinic says OPD is closed on Saturday evening (confirm and fold into OPD timings); a desk certificate refers to a Guinness awareness-ribbon attempt (confirm before any mention)
 
 ## Services
-- Final service list and which procedures are actually performed (joint replacement, arthroscopy, spine, paediatric, in-house physiotherapy)
+- Final service list and which procedures are actually performed (spinal disorders, arthroscopy, spine, paediatric, in-house physiotherapy)
 
 ## Medical content approvals (Dr. Shah must sign off)
 - All 6 service pages and their FAQs (general statements; word count still below the 500-800 target)
